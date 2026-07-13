@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía Interactiva: Ancient Egypt Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #fcf8f0; }
+        .gradient-gold { background: linear-gradient(135deg, #d4af37, #f4e4bc); }
+        .card-shadow { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); }
+        .slide-in { animation: slideIn 0.3s ease-out; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="text-gray-800 min-h-screen p-4 md:p-8">
+
+    <header class="max-w-4xl mx-auto text-center mb-12">
+        <h1 class="text-4xl font-extrabold text-slate-900 mb-2">Ancient Egypt: Learning Path</h1>
+        <p class="text-slate-600">6th Grade Social Science | Interactive Lesson Roadmap</p>
+    </header>
+
+    <main class="max-w-4xl mx-auto grid gap-6 md:grid-cols-2 lg:grid-cols-3" id="timeline">
+        
+        <!-- Cards for each stage -->
+        <div onclick="openModal('warmup')" class="bg-white p-6 rounded-xl border-t-4 border-amber-600 card-shadow cursor-pointer hover:scale-105 transition-transform">
+            <div class="text-4xl mb-4">🔍</div>
+            <h2 class="text-xl font-bold mb-2">1. Warm-up</h2>
+            <p class="text-sm text-gray-600">Activate curiosity & prior knowledge.</p>
+        </div>
+
+        <div onclick="openModal('presentation')" class="bg-white p-6 rounded-xl border-t-4 border-blue-600 card-shadow cursor-pointer hover:scale-105 transition-transform">
+            <div class="text-4xl mb-4">🎥</div>
+            <h2 class="text-xl font-bold mb-2">2. Presentation</h2>
+            <p class="text-sm text-gray-600">Video & Core concepts discovery.</p>
+        </div>
+
+        <div onclick="openModal('practice')" class="bg-white p-6 rounded-xl border-t-4 border-green-600 card-shadow cursor-pointer hover:scale-105 transition-transform">
+            <div class="text-4xl mb-4">✍️</div>
+            <h2 class="text-xl font-bold mb-2">3. Practice</h2>
+            <p class="text-sm text-gray-600">Reading & Vocabulary mastery.</p>
+        </div>
+
+        <div onclick="openModal('production')" class="bg-white p-6 rounded-xl border-t-4 border-purple-600 card-shadow cursor-pointer hover:scale-105 transition-transform">
+            <div class="text-4xl mb-4">🗣️</div>
+            <h2 class="text-xl font-bold mb-2">4. Production</h2>
+            <p class="text-sm text-gray-600">Then vs Now group activity.</p>
+        </div>
+
+        <div onclick="openModal('evaluation')" class="bg-white p-6 rounded-xl border-t-4 border-red-600 card-shadow cursor-pointer hover:scale-105 transition-transform">
+            <div class="text-4xl mb-4">🧠</div>
+            <h2 class="text-xl font-bold mb-2">5. Evaluation</h2>
+            <p class="text-sm text-gray-600">Challenges & Mystery character.</p>
+        </div>
+
+        <div onclick="openModal('homework')" class="bg-white p-6 rounded-xl border-t-4 border-teal-600 card-shadow cursor-pointer hover:scale-105 transition-transform">
+            <div class="text-4xl mb-4">🏠</div>
+            <h2 class="text-xl font-bold mb-2">6. Homework</h2>
+            <p class="text-sm text-gray-600">"A Day in Ancient Egypt" poster.</p>
+        </div>
+    </main>
+
+    <!-- Nueva sección: Justificación Pedagógica -->
+    <section class="max-w-4xl mx-auto mt-12 mb-12 bg-white p-8 rounded-xl card-shadow">
+        <h2 class="text-2xl font-bold text-slate-900 mb-4">Why is this lesson appropriate for 6th grade?</h2>
+        <div class="text-gray-700 space-y-4 text-sm leading-relaxed">
+            <p><strong>Curricular Alignment:</strong> This lesson meets the Basic Learning Rights (DBA #4), allowing students to analyze the characteristics of ancient civilizations and their influence on the development of current societies.</p>
+            <p><strong>Cognitive Development:</strong> At 12 years old, students are in an ideal transition toward abstract thinking. The <em>"Then vs Now"</em> approach fosters comparison and critical reflection on their own environment.</p>
+            <p><strong>CLIL Approach:</strong> By integrating Social Studies content with English learning, the lesson makes language acquisition meaningful and contextual, allowing the language to be a real tool for historical exploration.</p>
+        </div>
+    </section>
+
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-8 relative slide-in">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-black text-2xl">&times;</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        const content = {
+            warmup: {
+                title: "Warm-up: Curiosity",
+                desc: "Activate prior knowledge through visual exploration.",
+                tasks: ["Pyramids, mummies, pharaohs, hieroglyphics images", "Discussion: What do you see? Who built them?"],
+                link: "https://hernandezyulia7-commits.github.io/Vocabulary/",
+                linkText: "Vocabulary Exercise"
+            },
+            presentation: {
+                title: "Presentation: Core Knowledge",
+                desc: "Understand social classes, jobs, and religion.",
+                tasks: ["Explore interactive presentation", "Social structure breakdown", "Interactive content"],
+                link: "https://canva.link/4c3xrxvkeys73g1",
+                linkText: "View Presentation"
+            },
+            practice: {
+                title: "Practice: Building Comprehension",
+                desc: "Practice vocabulary matching and reading.",
+                tasks: ["Pharaoh ruler, Scribe writer, Farmer food producer"],
+                link: "https://hernandezyulia7-commits.github.io/Exercises/",
+                linkText: "Practice Exercises"
+            },
+            production: {
+                title: "Production: Then vs Now",
+                desc: "Group activity comparing ancient life to modern society.",
+                tasks: ["Compare historical lifestyles", "Critical thinking dialogue"],
+                link: "https://canva.link/e8yjwzgd37ext5y",
+                linkText: "Activity Details"
+            },
+            evaluation: {
+                title: "Evaluation: Challenges",
+                desc: "Assess comprehension through interactive games.",
+                tasks: ["Vocabulary Puzzle", "True/False cards", "Mystery Character clue game"],
+                link: "https://canva.link/0vk32btvr5j7gmf",
+                linkText: "Vocabulary Puzzle"
+            },
+            homework: {
+                title: "Homework: Mini Poster",
+                desc: "Create 'A Day in Ancient Egypt' poster.",
+                tasks: ["1 Drawing", "5 Vocabulary words", "3 English sentences (I am a farmer...)"],
+                link: "#",
+                linkText: "Creative Task"
+            }
+        };
+
+        function openModal(id) {
+            const data = content[id];
+            const modal = document.getElementById('modal');
+            const modalContent = document.getElementById('modalContent');
+            
+            modalContent.innerHTML = `
+                <h2 class="text-2xl font-bold mb-4 text-slate-900">${data.title}</h2>
+                <p class="text-gray-600 mb-6">${data.desc}</p>
+                <ul class="list-disc ml-5 mb-6 text-sm text-gray-700 space-y-2">
+                    ${data.tasks.map(t => `<li>${t}</li>`).join('')}
+                </ul>
+                <a href="${data.link}" target="_blank" class="block w-full text-center bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition">
+                    ${data.linkText}
+                </a>
+            `;
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
